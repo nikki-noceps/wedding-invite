@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikitesh & Shivani · Wedding Invitation</title>
+<meta property="og:title" content="Nikitesh & Shivani are getting married">
+<meta property="og:description" content="28 & 29 December · Bhiwadi & Ajmer">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cinzel+Decorative:wght@400;700&family=Tillana:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#5a0f1c;--deep:#3b0912;--gold:#c9a24b;--lgold:#ecd596;--ivory:#fbf4e6;--ink:#3a2a22}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);font-family:'Cormorant Garamond',serif;color:var(--ink);text-align:center;overflow-x:hidden}
+.gold{background:linear-gradient(90deg,#b8923f,#f3e0a2,#b8923f,#f3e0a2);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.cin{font-family:'Cinzel',serif;letter-spacing:.28em;text-transform:uppercase}
+.script{font-family:'Great Vibes',cursive}
+
+#env{position:fixed;inset:0;z-index:50;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:visibility 0s 1.8s}
+#env.open{visibility:hidden;pointer-events:none}
+.door{position:absolute;top:0;bottom:0;width:50%;background:
+  radial-gradient(circle at 50% 50%,transparent 0 60px,rgba(201,162,75,.12) 61px 62px,transparent 63px) 0 0/90px 90px,
+  linear-gradient(#6a1424,#3b0912);transition:transform 1.6s cubic-bezier(.7,0,.2,1)}
+.door.l{left:0;border-right:2px solid var(--gold)}.door.r{right:0;border-left:2px solid var(--gold)}
+.door:after{content:"";position:absolute;inset:16px;border:1px solid rgba(236,213,150,.55)}
+#env.open .l{transform:translateX(-101%)}#env.open .r{transform:translateX(101%)}
+.mono{position:relative;transition:opacity .6s,transform .9s}
+#env.open .mono{opacity:0;transform:scale(1.4)}
+.ring{width:190px;height:190px;margin:0 auto;border-radius:50%;border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:8px;display:flex;align-items:center;justify-content:center;background:radial-gradient(#7a1a2c,#4a0c18);box-shadow:0 0 40px rgba(201,162,75,.35)}
+.mi{display:flex;align-items:center;gap:10px;color:#ecd596;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.mi b{font-family:'Cinzel Decorative',serif;font-weight:700;font-size:3.6rem;line-height:1}
+.mi i{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2.2rem;color:var(--gold)}
+.hi{font-family:'Tillana',sans-serif;font-weight:500;letter-spacing:.02em}
+.ev .hindi{font-size:1.15rem;color:var(--gold);margin-top:2px}
+.shloka{font-size:1.25rem;color:var(--gold);margin-bottom:18px}
+.gold{display:inline-block;padding:.08em .12em .18em}
+.tap{color:var(--lgold);margin-top:26px;font-style:italic;font-size:1.2rem;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35}}
+
+.page{max-width:520px;margin:0 auto;background:var(--ivory);position:relative;overflow:hidden}
+section{position:relative;padding:70px 28px}
+.hero{background:radial-gradient(ellipse at 50% 0,#7a1a2c 0,var(--maroon) 55%,var(--deep) 100%);color:var(--lgold);min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:90px}
+.hero .kicker{font-size:.78rem}
+.hero .names{font-size:4.4rem;line-height:1.05;margin:.3em 0 .1em;padding:0 .1em}
+.hero .amp{font-size:2.4rem;display:block;line-height:1;margin:2px 0}
+.hero .sub{font-style:italic;font-size:1.25rem;margin:10px 0 26px;color:#f0e2bd}
+.date{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px}
+.date b{font-family:'Cinzel',serif;font-size:2.8rem;font-weight:400;color:#fff}
+.date i{display:block;width:1px;height:46px;background:var(--gold)}
+.date span{font-size:.8rem}
+.scroll{margin-top:44px;font-size:.7rem;color:var(--gold);animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+.corner{position:absolute;width:120px;height:120px}
+.corner.tl{top:10px;left:10px}.corner.tr{top:10px;right:10px;transform:scaleX(-1)}
+.corner.bl{bottom:10px;left:10px;transform:scaleY(-1)}.corner.br{bottom:10px;right:10px;transform:scale(-1)}
+
+.events{background:var(--ivory) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='2' fill='%23c9a24b' fill-opacity='.18'/%3E%3C/svg%3E")}
+.events h2{font-size:3rem;margin:0 0 4px;color:var(--maroon);font-weight:400}
+.rule{color:var(--gold);letter-spacing:.6em;margin:6px 0 40px}
+.tl{position:relative;text-align:left;padding-left:34px}
+.tl:before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--gold),transparent 98%)}
+.ev{position:relative;margin-bottom:40px}
+.ev:before{content:"";position:absolute;left:-34px;top:6px;width:17px;height:17px;border-radius:50%;background:var(--ivory);border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(201,162,75,.2)}
+.ev .day{font-size:.75rem;color:var(--gold)}
+.ev .time{font-family:'Cinzel',serif;font-size:2rem;color:var(--maroon);margin:2px 0}
+.ev .what{font-size:1.7rem;font-weight:600;line-height:1.15}
+.ev .where{opacity:.8;font-size:1.15rem;margin-top:4px}
+.pin{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px 8px 12px;border-radius:999px;background:var(--maroon);color:var(--lgold);text-decoration:none;font-size:.7rem;font-family:'Cinzel',serif;letter-spacing:.2em;text-transform:uppercase}
+.pin svg{width:16px;height:16px;fill:var(--gold)}
+.fade{opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1s}.fade.in{opacity:1;transform:none}
+
+.rsvp{background:radial-gradient(ellipse at 50% 100%,#7a1a2c,var(--deep));color:var(--lgold);padding-bottom:90px}
+.rsvp h2{font-size:3.2rem;margin:0;font-weight:400}
+.rsvp p{font-size:1.25rem;font-style:italic;color:#f0e2bd}
+.cta{display:inline-block;margin-top:14px;padding:16px 34px;border-radius:999px;background:linear-gradient(135deg,#e8cf8f,#b8923f);color:var(--deep);text-decoration:none;font-family:'Cinzel',serif;letter-spacing:.2em;font-size:.85rem;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.foot{margin-top:50px;font-size:2.2rem;padding:0 .1em}
+.petal{position:fixed;top:-20px;z-index:5;pointer-events:none;width:10px;height:14px;border-radius:70% 0 70% 0;background:var(--c);opacity:.7;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(540deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<div id="env" onclick="openInvite()">
+  <div class="door l"></div><div class="door r"></div>
+  <div class="mono"><div class="ring"><div class="mi"><b id="mi1"></b><i>&amp;</i><b id="mi2"></b></div></div>
+    <div class="tap">Tap to open</div></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="orn" viewBox="0 0 120 120" fill="none" stroke="#c9a24b" stroke-width="1.2">
+    <path d="M4 116V30C4 16 16 4 30 4h86"/><path d="M14 116V34C14 24 24 14 34 14h82" opacity=".6"/>
+    <path d="M30 30c14 0 22 8 22 22-14 0-22-8-22-22zM30 30c0 14 8 22 22 22"/><circle cx="30" cy="30" r="3" fill="#c9a24b"/>
+    <path d="M60 4c0 12 8 18 18 18M4 60c12 0 18 8 18 18"/>
+  </symbol>
+  <symbol id="pinico" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+</defs></svg>
+
+<div class="page">
+  <section class="hero">
+    <svg class="corner tl"><use href="#orn"/></svg><svg class="corner tr"><use href="#orn"/></svg>
+    <svg class="corner bl"><use href="#orn"/></svg><svg class="corner br"><use href="#orn"/></svg>
+    <div class="shloka hi">॥ श्री गणेशाय नमः ॥</div>
+    <div class="kicker cin">Together with their families</div>
+    <div class="names script gold"><span id="n1"></span><span class="amp">&amp;</span><span id="n2"></span></div>
+    <div class="sub">invite you to celebrate their wedding</div>
+    <div class="date"><div><b>28</b><br><span class="cin">Sat</span></div><i></i>
+      <div><span class="cin">December</span><br><span class="cin" id="yr"></span></div><i></i>
+      <div><b>29</b><br><span class="cin">Sun</span></div></div>
+    <div class="scroll cin">scroll ↓</div>
+  </section>
+
+  <section class="events">
+    <h2 class="script fade">Celebrations</h2>
+    <div class="rule fade">✦ ✦ ✦</div>
+    <div class="tl">
+      <div class="ev fade">
+        <div class="day cin" id="d1"></div>
+        <div class="time">11:00 AM</div>
+        <div class="what">Ghud Chadhi &amp; Baraat</div>
+        <div class="hindi hi">घुड़चढ़ी व बारात</div>
+      </div>
+      <div class="ev fade">
+        <div class="day cin" id="d2"></div>
+        <div class="time">4:00 PM</div>
+        <div class="what">Vidaai</div>
+        <div class="hindi hi">विदाई</div>
+        <div class="where">Departure from Red Fox Hotel, Bhiwadi</div>
+        <a class="pin" id="mapRed" target="_blank" rel="noopener"><svg><use href="#pinico"/></svg>Map</a>
+      </div>
+      <div class="ev fade">
+        <div class="day cin" id="d3"></div>
+        <div class="time">6:00 PM</div>
+        <div class="what">Reception</div>
+        <div class="hindi hi">प्रीतिभोज</div>
+        <div class="where">Shakti Resort, Makerwali, Ajmer</div>
+        <a class="pin" id="mapShakti" target="_blank" rel="noopener"><svg><use href="#pinico"/></svg>Map</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="rsvp">
+    <h2 class="script gold fade">Will you join us?</h2>
+    <p class="fade">Please let us know on WhatsApp</p>
+    <a class="cta fade" id="rsvp" target="_blank" rel="noopener">RSVP</a>
+    <div class="foot script gold fade" id="foot"></div>
+  </section>
+</div>
+
+<script>
+/* ====== EDIT THESE ====== */
+const CFG = {
+  groom: "Nikitesh", bride: "Shivani",
+  year: "2026",
+  day1: "28 Dec", day2: "29 Dec",
+  rsvp: "https://event.whatsapp.com/6WvYLQAEW2WqqjwdTmlra2k",
+};
+/* ======================== */
+const $ = id => document.getElementById(id);
+const q = encodeURIComponent;
+$("n1").textContent = CFG.groom; $("n2").textContent = CFG.bride;
+$("mi1").textContent = CFG.groom[0]; $("mi2").textContent = CFG.bride[0];
+$("foot").textContent = CFG.groom + " & " + CFG.bride;
+$("yr").textContent = CFG.year; $("rsvp").href = CFG.rsvp;
+$("d1").textContent = $("d2").textContent = CFG.day1 + " · Saturday";
+$("d3").textContent = CFG.day2 + " · Sunday";
+const maps = s => "https://www.google.com/maps/search/?api=1&query=" + q(s);
+$("mapRed").href = maps("Red Fox Hotel Bhiwadi");
+$("mapShakti").href = maps("Shakti Resort Makerwali Ajmer");
+
+document.body.style.overflow = "hidden";
+function openInvite(){
+  $("env").classList.add("open"); document.body.style.overflow = "";
+  const cols = ["#e8cf8f","#c9a24b","#e7a4b0","#fff"];
+  for (let i=0;i<26;i++) setTimeout(()=>{
+    const p=document.createElement("div"); p.className="petal";
+    p.style.left=Math.random()*100+"vw"; p.style.setProperty("--c",cols[i%4]);
+    p.style.setProperty("--dx",(Math.random()*160-80)+"px");
+    p.style.animationDuration=(5+Math.random()*5)+"s";
+    document.body.appendChild(p); setTimeout(()=>p.remove(),11000);
+  }, i*220);
+}
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add("in")),{threshold:.2});
+document.querySelectorAll(".fade").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
