@@ -213,11 +213,13 @@ a{color:inherit}
 .rsvp .flora{position:absolute;pointer-events:none}
 .rsvp .f-lotus-l{left:calc(50% - var(--u)*20);top:calc(var(--u)*9);width:calc(var(--u)*18)}
 .rsvp .f-lotus-r{left:50%;top:calc(var(--u)*9);width:calc(var(--u)*18);transform:scaleX(-1);margin-left:calc(var(--u)*2)}
-.rsvp .f-vine-l{left:0;bottom:calc(var(--u)*-12);width:calc(var(--u)*34);transform:scaleY(-1)}
-.rsvp .f-vine-r{right:0;bottom:calc(var(--u)*-12);width:calc(var(--u)*34);transform:scale(-1)}
+/* footer: two large mirrored vines sweep in from the bottom corners; the solid card sits on top of them */
+/* footer: one vine per side, mirrored — dense leaves fill the footer, the stem keeps rising up the side margins and tucks behind the card */
+.rsvp .f-vine-l{left:calc(var(--u)*-9);bottom:calc(var(--u)*-4);width:calc(var(--u)*60);transform:scaleY(-1) rotate(-2deg)}
+.rsvp .f-vine-r{right:calc(var(--u)*-9);bottom:calc(var(--u)*-4);width:calc(var(--u)*60);transform:scale(-1) rotate(-2deg)}
 .rsvp .f-orange-l{left:calc(var(--u)*1.5);top:calc(var(--u)*50);width:calc(var(--u)*7);opacity:.95}
 .rsvp .f-orange-r{right:calc(var(--u)*1.5);top:calc(var(--u)*50);width:calc(var(--u)*7);transform:scaleX(-1);opacity:.95}
-.rsvp>.c{position:relative;z-index:3;padding:calc(var(--u)*9) calc(var(--u)*4) calc(var(--u)*8);border:1px solid var(--light-gold);background:rgba(59,9,18,.18);box-shadow:inset 0 0 0 calc(var(--u)*1.4) var(--wine),inset 0 0 0 calc(var(--u)*1.4 + 1px) rgba(236,213,150,.5)}
+.rsvp>.c{position:relative;z-index:3;padding:calc(var(--u)*9) calc(var(--u)*4) calc(var(--u)*8);border:1px solid var(--light-gold);background:#7a1531;box-shadow:inset 0 0 0 calc(var(--u)*1.4) #7a1531,inset 0 0 0 calc(var(--u)*1.4 + 1px) rgba(236,213,150,.5)}
 .rsvp .btn-gold{padding:15px 22px}
 .rsvp .eyebrow{font-size:max(10.5px,calc(var(--u)*2.44));color:var(--light-gold)}
 .rsvp h2{font-size:calc(var(--u)*11.76);text-wrap:balance;line-height:1.15;margin:calc(var(--u)*3) 0 0}
@@ -244,18 +246,23 @@ a{color:inherit}
   .gold{animation:none;background-position:0 0}
   .tap{animation:none}
 }
-.topbar #replay{background:none;border:1px solid rgba(236,213,150,.5);color:#ecd596;font:inherit;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;padding:6px 12px;border-radius:2px;cursor:pointer}
 .lite .ember,.lite .glow{display:none}
+
+
+/* ============ MUSIC TOGGLE ============ */
+.sound{position:fixed;z-index:40;top:max(12px,env(safe-area-inset-top));right:max(12px,calc((100vw - var(--W))/2 + 12px));width:44px;height:44px;border-radius:50%;border:1px solid rgba(236,213,150,.7);background:rgba(59,9,18,.78);color:var(--light-gold);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .6s ease 1.9s,background .2s;touch-action:manipulation}
+.go .sound:not([hidden]){opacity:1;pointer-events:auto}
+.sound:active{background:rgba(110,18,41,.9)}
+.sound svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sound .off{display:none}
+.sound[aria-pressed="true"] .on{display:none}
+.sound[aria-pressed="true"] .off{display:block}
 </style>
 </head>
 <body>
 <noscript><p style="color:#ecd596;padding:2rem;font-family:serif">Nikitesh &amp; Shivani — Thursday 28 &amp; Friday 29 January 2027. Please enable JavaScript to view the full invitation.</p></noscript>
 
 <!-- desktop-only decorative backdrop -->
-<!-- viewer toolbar: replay lives here next to Share / Comment (platform row; absent outside Claude) -->
-<claude-header class="topbar" style="position:fixed;top:0;left:0;right:0;z-index:60;--claude-background:rgba(59,9,18,.88);--claude-color:#ecd596;--claude-font-family:'Cinzel',serif">
-  <button type="button" id="replay" title="Replay the opening">↺ Replay</button>
-</claude-header>
 <div class="backdrop" aria-hidden="true">
   <img class="bd-vine-l" src="assets/vine.webp" alt=""><img class="bd-vine-r" src="assets/vine.webp" alt="">
   <img class="bd-orange-l" src="assets/orange.webp" alt=""><img class="bd-orange-r" src="assets/orange.webp" alt="">
@@ -263,6 +270,12 @@ a{color:inherit}
 
 <!-- Chapter 1 — Opening doors (rendered from CONFIG) -->
 <div id="env"></div>
+
+<audio id="bgm" src="assets/music.m4a" preload="auto" loop playsinline></audio>
+<button type="button" class="sound" id="sound" aria-pressed="false" aria-label="Mute music" title="Music on / off" hidden>
+  <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 3.5v-12L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+  <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 3.5v-12L7.5 9.5z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+</button>
 
 <main class="page" id="page"></main>
 
@@ -497,22 +510,49 @@ function burst() {
   }
   setTimeout(() => env.querySelectorAll(".spark").forEach(s => s.remove()), 3000);
 }
+/* ---------- background music: assets/music.m4a is the 2:00–2:40 section of the song (0.6 MB), looped ---------- */
+const bgm = document.getElementById("bgm"), soundBtn = document.getElementById("sound");
+const LOOP_START = 0, FADE = 0.6, VOL = 0.7;
+let loopTimer = 0, musicOn = false;
+function setSoundUI(muted) {
+  soundBtn.setAttribute("aria-pressed", String(muted));
+  soundBtn.setAttribute("aria-label", muted ? "Unmute music" : "Mute music");
+}
+function loopTick() {
+  const t = bgm.currentTime, end = bgm.duration || 40;
+  if (t >= end - 0.04) { bgm.currentTime = LOOP_START; return; }
+  const edge = Math.max(0, Math.min(1, (t - LOOP_START) / FADE, (end - t) / FADE));
+  try { bgm.volume = VOL * edge; } catch (e) {}
+}
+function startMusic() {
+  if (musicOn) return; musicOn = true;
+  const begin = () => {
+    bgm.currentTime = LOOP_START;
+    const p = bgm.play();
+    if (p && p.catch) p.catch(() => { bgm.muted = true; setSoundUI(true); });
+    clearInterval(loopTimer); loopTimer = setInterval(loopTick, 50);
+  };
+  bgm.readyState >= 1 ? begin() : (bgm.addEventListener("loadedmetadata", begin, { once: true }), bgm.load());
+  soundBtn.hidden = false;
+}
+bgm.addEventListener("error", () => { soundBtn.hidden = true; clearInterval(loopTimer); });
+soundBtn.addEventListener("click", () => {
+  bgm.muted = !bgm.muted; setSoundUI(bgm.muted);
+  if (!bgm.muted && bgm.paused && musicOn) bgm.play().catch(() => {});
+});
+document.addEventListener("visibilitychange", () => {
+  if (!musicOn) return;
+  if (document.hidden) bgm.pause(); else if (!bgm.muted) bgm.play().catch(() => {});
+});
+
 let opened = false;
 function openInvite() {
   if (opened) return; opened = true;
   env.classList.add("open"); env.setAttribute("aria-hidden", "true");
   root.classList.remove("locked"); document.body.classList.add("go");
+  startMusic();
   if (!reduce) { burst(); embers(); for (let i = 0; i < 6; i++) setTimeout(petal, 500 + i * 300); petalTimer = setInterval(petal, 1300); }
 }
-function closeInvite() {
-  clearInterval(petalTimer);
-  document.querySelectorAll(".petal,.ember,.spark").forEach(n => n.remove()); live = 0;
-  root.classList.add("locked"); document.body.classList.remove("go");
-  scrollTo({ top: 0, behavior: "instant" });
-  env.removeAttribute("aria-hidden");
-  requestAnimationFrame(() => { env.classList.remove("open"); opened = false; env.querySelector(".tap-hit").focus({ preventScroll: true }); });
-}
-document.getElementById("replay").addEventListener("click", closeInvite);
 env.addEventListener("click", openInvite);
 env.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openInvite(); } });
 
