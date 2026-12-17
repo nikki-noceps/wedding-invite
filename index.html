@@ -61,6 +61,7 @@ a{color:inherit}
 
 /* ============ CHAPTER 1 — OPENING DOORS (the supplied artwork, split at its centre seam) ============ */
 #env{opacity:1;--sw:min(100vw,calc(100svh*1052/1494));--sh:calc(var(--sw)*1494/1052);position:fixed;inset:0;z-index:50;cursor:pointer;overflow:hidden;perspective:1600px;perspective-origin:50% 50%;transition:opacity 0s,visibility 0s;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#env.open .tap-hit{opacity:0;animation:none;transition:opacity .25s ease}
 #env.open{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s ease 1.7s,visibility 0s 2.3s}
 .panel{position:absolute;top:0;height:100%;width:50%;overflow:hidden;background:var(--wine);will-change:transform;backface-visibility:hidden;transition:transform 1.9s cubic-bezier(.65,0,.25,1),box-shadow 1.2s ease}
 .panel:after{content:"";position:absolute;top:0;bottom:0;width:2px;pointer-events:none;z-index:4}
@@ -76,8 +77,8 @@ a{color:inherit}
 #env.open .panel.l{transform:translateX(-112%) rotateY(52deg);box-shadow:14px 0 40px rgba(20,0,6,.45)}
 #env.open .panel.r{transform:translateX(112%) rotateY(-52deg);box-shadow:-14px 0 40px rgba(20,0,6,.45)}
 /* invisible, focusable hit-area exactly over the artwork's TAP TO OPEN button */
-.tap-hit{position:absolute;left:50%;top:calc(50% - var(--sh)/2 + var(--sh)*.786 + var(--sh)*.031);width:calc(var(--sw)*.5);height:max(44px,calc(var(--sh)*.075));transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:.6em;background:linear-gradient(#6b1226,#4a0a17);border:1.5px solid #ecd596;padding:0;cursor:pointer;border-radius:999px;z-index:3;font-family:'Cinzel',serif;font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:max(13px,calc(var(--sw)*.036));color:#f6e2a6;box-shadow:0 0 0 0 rgba(236,213,150,.55);animation:tapPulse 2s ease-out infinite}
-@keyframes tapPulse{0%{box-shadow:0 0 0 0 rgba(236,213,150,.55)}80%,100%{box-shadow:0 0 0 calc(var(--sw)*.045) rgba(236,213,150,0)}}
+.tap-hit{position:absolute;left:50%;top:calc(50% - var(--sh)/2 + var(--sh)*.786 + var(--sh)*.031);width:calc(var(--sw)*.42);height:max(38px,calc(var(--sh)*.062));transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:.6em;background:linear-gradient(#6b1226,#4a0a17);border:1.5px solid #ecd596;padding:0;cursor:pointer;border-radius:999px;z-index:3;font-family:'Cinzel',serif;font-weight:500;letter-spacing:.18em;text-transform:uppercase;font-size:max(11px,calc(var(--sw)*.028));color:#f6e2a6;box-shadow:0 0 0 0 rgba(236,213,150,.55);animation:tapPulse 2s ease-out infinite}
+@keyframes tapPulse{0%{box-shadow:0 0 0 0 rgba(236,213,150,.4)}80%,100%{box-shadow:0 0 0 calc(var(--sw)*.03) rgba(236,213,150,0)}}
 .glow{position:absolute;left:50%;top:0;bottom:0;width:60vmax;transform:translateX(-50%) scaleX(.05);opacity:0;background:radial-gradient(ellipse at center,rgba(255,232,160,.95),rgba(236,213,150,.35) 30%,transparent 62%);z-index:1;pointer-events:none}
 #env.open .glow{animation:glow 2s ease-out forwards}
 @keyframes glow{0%{opacity:0;transform:translateX(-50%) scaleX(.05)}25%{opacity:1}100%{opacity:0;transform:translateX(-50%) scaleX(1)}}
@@ -144,8 +145,8 @@ a{color:inherit}
 .date-block i{display:block;width:1px;height:12cqw;background:var(--art-gold)}
 .date-block .mid{font-size:2.99cqw;line-height:1.7;color:var(--maroon)}
 .date-block .mid b{font-weight:600;color:var(--gold-text)}
-.scroll-cue{margin-top:8cqw;font-size:max(13px,3.6cqw);font-weight:600;letter-spacing:.3em;color:var(--maroon);animation:bob 2.4s ease-in-out infinite}
-.scroll-cue:after{content:"";display:block;width:3cqw;height:3cqw;min-width:10px;min-height:10px;margin:2.5cqw auto 0;border-right:2px solid var(--maroon);border-bottom:2px solid var(--maroon);transform:rotate(45deg)}
+.scroll-cue{margin-top:8cqw;font-size:max(12px,3.1cqw);font-weight:600;letter-spacing:.3em;color:var(--maroon);animation:bob 2.4s ease-in-out infinite}
+.scroll-cue:after{content:"";display:block;width:1px;height:7cqw;margin:2cqw auto 0;background:linear-gradient(var(--maroon),transparent)}
 @keyframes bob{50%{transform:translateY(5px)}}
 .ember{position:absolute;bottom:-10px;border-radius:50%;background:#f7d98a;box-shadow:0 0 8px 2px rgba(247,201,72,.6);opacity:0;pointer-events:none;animation:rise linear infinite;z-index:1}
 @keyframes rise{0%{transform:translate(0,0);opacity:0}15%{opacity:.8}100%{transform:translate(var(--sx),-90svh);opacity:0}}
