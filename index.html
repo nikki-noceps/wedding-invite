@@ -77,8 +77,8 @@ a{color:inherit}
 #env.open .panel.l{transform:translateX(-112%) rotateY(52deg);box-shadow:14px 0 40px rgba(20,0,6,.45)}
 #env.open .panel.r{transform:translateX(112%) rotateY(-52deg);box-shadow:-14px 0 40px rgba(20,0,6,.45)}
 /* invisible, focusable hit-area exactly over the artwork's TAP TO OPEN button */
-.tap-hit{position:absolute;left:50%;top:calc(50% - var(--sh)/2 + var(--sh)*.786 + var(--sh)*.031);width:calc(var(--sw)*.42);height:max(38px,calc(var(--sh)*.062));transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:.6em;background:linear-gradient(#6b1226,#4a0a17);border:1.5px solid #ecd596;padding:0;cursor:pointer;border-radius:999px;z-index:3;font-family:'Cinzel',serif;font-weight:500;letter-spacing:.18em;text-transform:uppercase;font-size:max(11px,calc(var(--sw)*.028));color:#f6e2a6;box-shadow:0 0 0 0 rgba(236,213,150,.55);animation:tapPulse 2s ease-out infinite}
-@keyframes tapPulse{0%{box-shadow:0 0 0 0 rgba(236,213,150,.4)}80%,100%{box-shadow:0 0 0 calc(var(--sw)*.03) rgba(236,213,150,0)}}
+.tap-hit{position:absolute;left:50%;top:calc(50% - var(--sh)/2 + var(--sh)*.8166);width:calc(var(--sw)*.399);height:calc(var(--sh)*.048);transform:translate(-50%,-50%);background:none;border:0;padding:0;cursor:pointer;border-radius:calc(var(--sw)*.0133);z-index:3;font-size:0;animation:tapGlow 2.2s ease-in-out infinite}
+@keyframes tapGlow{0%,100%{box-shadow:0 0 calc(var(--sw)*.012) rgba(236,213,150,.25),0 0 calc(var(--sw)*.03) rgba(236,196,106,.15)}50%{box-shadow:0 0 calc(var(--sw)*.025) rgba(246,226,166,.85),0 0 calc(var(--sw)*.06) rgba(236,196,106,.55)}}
 .glow{position:absolute;left:50%;top:0;bottom:0;width:60vmax;transform:translateX(-50%) scaleX(.05);opacity:0;background:radial-gradient(ellipse at center,rgba(255,232,160,.95),rgba(236,213,150,.35) 30%,transparent 62%);z-index:1;pointer-events:none}
 #env.open .glow{animation:glow 2s ease-out forwards}
 @keyframes glow{0%{opacity:0;transform:translateX(-50%) scaleX(.05)}25%{opacity:1}100%{opacity:0;transform:translateX(-50%) scaleX(1)}}
@@ -246,7 +246,7 @@ a{color:inherit}
   .panel{transition:opacity .5s linear!important}
   #env.open .panel.l,#env.open .panel.r{transform:none;opacity:0;box-shadow:none}
   .gold{animation:none;background-position:0 0}
-  .tap,.tap-hit{animation:none}
+  .tap,.tap-hit{animation:none;box-shadow:0 0 calc(var(--sw)*.025) rgba(236,213,150,.6)}
 }
 .lite .ember,.lite .glow{display:none}
 
@@ -404,7 +404,7 @@ const STAGE = () => `<i class="stem"></i><svg class="stage t" viewBox="0 0 1052 
 const Opening = () => `
   <div class="panel l"><div class="half">${STAGE()}</div></div>
   <div class="panel r"><div class="half">${STAGE()}</div></div>
-  <button type="button" class="tap-hit" aria-label="${CONFIG.copy.tap} — ${CONFIG.groom} &amp; ${CONFIG.bride} wedding invitation">${CONFIG.copy.tap}</button>
+  <button type="button" class="tap-hit" aria-label="${CONFIG.copy.tap} — ${CONFIG.groom} &amp; ${CONFIG.bride} wedding invitation"></button>
   <div class="glow"></div>`;
 
 const Invitation = () => `
